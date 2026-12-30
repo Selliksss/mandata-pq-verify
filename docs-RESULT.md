@@ -25,7 +25,7 @@ Two details worth recording. The constructed payload matched the `payload_hex` i
 
 ### Three gaps found
 
-**1. `expected_pq_public_key` is in the vectors, absent from the draft, and never exercised.** Every one of the seven policy vectors carries it in `inputs.verifier`, and the draft does not mention it once. No vector presents an artifact whose PQ key differs from the verifier's expectation, so the rejection rule for a swapped or substituted PQ key is undefined. This is the one gap I would treat as security-relevant rather than bookkeeping: a verifier that ignores the expected key accepts any self-consistent credential, which is the shape the downgrade work exists to prevent. The draft states the concept once, as a trusted-key pair, and does not say what a mismatch produces.
+**1. `expected_pq_public_key` is in the vectors, absent from the draft, and never exercised.** Every one of the seven policy vectors carries it in `inputs.verifier`, and the draft does not mention it once. No vector presents an artifact whose PQ key differs from the verifier's expectation, so the rejection rule for a swapped or substituted PQ key is undefined. This is the one gap I would treat as security-relevant rather than bookkeeping: a verifier that ignores the expected key accepts any self-consistent credential, which is the shape the downgrade work exists to prevent. The draft states the concept once, as a trusted-key pair, and does not say what a mismatch produces. **Reported to the maintainer privately, before this comment, under the disclosure path in `SECURITY.md`.** I did not treat it as a live vulnerability, because I could not demonstrate one and I will not claim more than I tested.
 
 **2. Checkpoint coverage is signed but not tested.** The cross vectors carry a checkpoint with `head_hash` and `record_count`, and its signature verifies. Nothing recomputes the chain, so a checkpoint that covers fewer records than it claims is not caught by these vectors. Section 3.3 makes coverage the property that matters, and it has no vector yet.
 
@@ -39,4 +39,4 @@ On cross-profile replay, X01 and X02 establish that the profile field inside the
 
 What the vectors do not establish is that the downgrade surface is closed. Gap 1 is exactly a hole in it, and the absence of `PQ-E` means the evidence half of the profile has no adversarial vector at all.
 
-I will keep this implementation in a public repository with the run reproducible from the pinned commit, and I will run the remaining groups when they are published.
+The implementation is public at https://github.com/Selliksss/mandata-pq-verify, and the run reproduces from a clean clone with `./run.sh` against the pinned commit. I will run the remaining groups when they are published.
